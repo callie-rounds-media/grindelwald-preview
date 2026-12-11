@@ -77,9 +77,9 @@
   .words .eyebrow{margin-bottom:18px}
   .words h2{font-size:clamp(34px,4.6vw,72px)}
   .words .line{margin-top:22px;max-width:600px}
-  #c1 .frame img{object-position:50% 46%}
-  #c2 .frame img{object-position:50% 24%}
-  #c3 .frame img{object-position:50% 42%}
+  #c1 .frame img{object-position:50% 50%}
+  #c2 .frame img{object-position:50% 50%}
+  #c3 .frame img{object-position:50% 50%}
 
   /* 01 hero: full screen, their line in the sky */
   #hero{padding:0;align-items:stretch;background:var(--ink)}
@@ -155,13 +155,13 @@
     /* hero on a phone: picture on top, their line on the band below, as on the other photo slides */
     #hero{display:block;min-height:0}
     #hero .frame{position:relative;inset:auto;height:62vh;height:62svh}
-    #hero .frame img{object-position:70% 50%}
+    #hero .frame img{object-position:80% 50%}
     #hero .inner{padding:26px 32px 56px}
     #hero h1{text-shadow:none}
     .tag{backdrop-filter:none;-webkit-backdrop-filter:none;background:none;border-color:var(--faint)}
     .scrollcue{display:none}
     #c1 .frame img{object-position:50% 50%}
-    #c2 .frame img{object-position:50% 30%}
+    #c2 .frame img{object-position:50% 50%}
     #c3 .frame img{object-position:48% 50%}
   }
   @media (max-width:640px){
@@ -220,6 +220,9 @@
   /* full pictures at every width: frame follows the 3:2 render, never crops it (Callie, 11 Dec) */
   .shot .frame{height:min(66.667vw,88vh)!important;height:min(66.667vw,88svh)!important}
   html.st .shot .frame{height:min(66.667vw,88svh)!important}
+  #bridge{min-height:0;padding:110px 32px 40px}
+  @media (max-width:600px){#bridge{padding:72px 16px 24px}}
+  html.st #bridge{height:auto!important}
 </style>
 </head>
 <body>
@@ -227,7 +230,7 @@
 
 <!-- 01 hero -->
 <section class="slide" id="hero">
-  <div class="frame"><img src="img/hero.jpg" alt="Concept image: Callie on the skid of a helicopter high above Grindelwald, with the north face of the Eiger behind" fetchpriority="high"><div class="shade"></div></div>
+  <div class="frame"><img src="img/hero.jpg?v=2" alt="Concept image: Callie on the skid of a helicopter high above Grindelwald, with the north face of the Eiger behind" fetchpriority="high"><div class="shade"></div></div>
   <div class="inner">
     <div class="tag fx"><i></i>A collaboration proposal for Grindelwald Tourism</div>
     <h1><span class="splitw">The Eiger</span><br><span class="it">village.</span></h1>
@@ -277,13 +280,21 @@
 </section>
 
 <!-- 05 to 07 three ideas -->
+<section class="slide" id="bridge">
+  <div class="inner">
+    <div class="eyebrow r">The ideas</div>
+    <h2 class="r d1">Now, <span class="it">Grindelwald.</span></h2>
+    <p class="line r d2">I'd love to bring that same approach to Grindelwald and showcase it in a way your audience hasn't seen before. Here are three ideas.</p>
+  </div>
+</section>
+
 <section class="slide shot" id="c1">
   <div class="words">
     <div class="eyebrow r">Idea 01</div>
     <h2 class="r d1">The <span class="it">skydive.</span></h2>
     <p class="line r d2">A skydive from a helicopter beside the great north face of the mountain, landing back down in the valley, filmed by our team in the air and on the ground.</p>
   </div>
-  <div class="frame"><img src="img/c1.jpg" alt="Concept image: Callie in freefall beside the north face of the Eiger, with the green valley below" loading="lazy"><div class="cover"></div></div>
+  <div class="frame"><img src="img/c1.jpg?v=2" alt="Concept image: Callie in freefall beside the north face of the Eiger, with the green valley below" loading="lazy"><div class="cover"></div></div>
 </section>
 
 <section class="slide shot" id="c2">
@@ -292,7 +303,7 @@
     <h2 class="r d1">The village's <span class="it">own thrills.</span></h2>
     <p class="line r d2">A canyon swing deep into the glacier gorge below the village, one of the more extreme experiences Grindelwald can offer.</p>
   </div>
-  <div class="frame"><img src="img/c2.jpg" alt="Concept image: Callie in a harness on the edge of a narrow glacier gorge, ready for the canyon swing" loading="lazy"><div class="cover"></div></div>
+  <div class="frame"><img src="img/c2.jpg?v=2" alt="Concept image: Callie in a harness on the edge of a narrow glacier gorge, ready for the canyon swing" loading="lazy"><div class="cover"></div></div>
 </section>
 
 <section class="slide shot" id="c3">
@@ -301,7 +312,7 @@
     <h2 class="r d1">The Grindelwald <span class="it">film.</span></h2>
     <p class="line r d2">A short cinematic film of the village and its mountains through an adventurer's eyes, in the spirit of our Jordan film.</p>
   </div>
-  <div class="frame"><img src="img/c3.jpg" alt="Concept image: Callie on a high rock ridge above a sea of clouds, snowy Alpine peaks behind" loading="lazy"><div class="cover"></div></div>
+  <div class="frame"><img src="img/c3.jpg?v=2" alt="Concept image: Callie on a high rock ridge above a sea of clouds, snowy Alpine peaks behind" loading="lazy"><div class="cover"></div></div>
 </section>
 
 <!-- 08 rates -->
