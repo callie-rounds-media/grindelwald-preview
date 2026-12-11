@@ -218,8 +218,8 @@
   /* close screen: deck background, no bright band (Callie, 11 Dec) */
   #close{background:var(--ink)!important;color:#fff!important}#close .eyebrow{color:var(--amber)!important}#close .brush path{stroke:var(--amber)!important}#close .sign a.btn{background:var(--grey)!important;color:var(--ink)!important}.bar.onred{color:#fff!important}.bar.onred .pct i{background:var(--amber)!important}
   /* full pictures at every width: frame follows the 3:2 render, never crops it (Callie, 11 Dec) */
-  .shot .frame{height:auto!important;aspect-ratio:3/2;width:100%;max-width:calc(86vh * 1.5);max-width:calc(86svh * 1.5);margin:0 auto}
-  html.st .shot .frame{height:auto!important}
+  .shot .frame{height:min(66.667vw,88vh)!important;height:min(66.667vw,88svh)!important}
+  html.st .shot .frame{height:min(66.667vw,88svh)!important}
 </style>
 </head>
 <body>
