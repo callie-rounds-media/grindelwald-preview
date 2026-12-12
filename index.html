@@ -220,11 +220,16 @@
   /* full pictures at every width: frame follows the 3:2 render, never crops it (Callie, 11 Dec) */
   .shot .frame{height:min(66.667vw,88vh)!important;height:min(66.667vw,88svh)!important}
   html.st .shot .frame{height:min(66.667vw,88svh)!important}
-  #bridge{min-height:0;height:auto;padding:0;background:#fff;color:var(--ink);justify-content:center;text-align:center}
-  #bridge .inner{padding:8vh 32px;max-width:860px}
-  #bridge .rule{display:block;width:1px;height:44px;background:var(--ink);opacity:.35;margin:0 auto 26px}
-  #bridge .quote{font-family:"Instrument Serif",Georgia,serif;font-style:normal;font-weight:400;font-size:clamp(24px,2.5vw,34px);line-height:1.3;letter-spacing:-.01em;margin:0 auto;max-width:720px;color:var(--ink)}
-  @media (max-width:600px){#bridge .inner{padding:52px 22px}#bridge .rule{height:32px;margin-bottom:20px}}
+  /* lead-in: a soft band of cloud that melts out of the film section's teal and into the ideas' deeper teal */
+  #bridge{min-height:0;height:auto;padding:0;background:var(--ink);color:#fff;justify-content:center;text-align:center;overflow:hidden}
+  #bridge .bg{position:absolute;inset:0;z-index:0}
+  #bridge .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;opacity:.9}
+  #bridge .bg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#014c5a 0%,rgba(1,76,90,.55) 22%,rgba(0,53,61,.28) 50%,rgba(0,53,61,.6) 78%,#00353d 100%)}
+  #bridge .inner{padding:15vh 32px;max-width:860px;position:relative;z-index:2}
+  #bridge .rule{display:block;width:1px;height:44px;background:#fff;opacity:.55;margin:0 auto 26px}
+  #bridge .quote{font-family:"Instrument Serif",Georgia,serif;font-style:normal;font-weight:400;font-size:clamp(24px,2.5vw,34px);line-height:1.3;letter-spacing:-.01em;margin:0 auto;max-width:720px;color:#fff;text-shadow:0 1px 18px rgba(0,40,48,.45)}
+  #film{padding-bottom:40px}
+  @media (max-width:600px){#bridge .inner{padding:90px 22px}#bridge .rule{height:32px;margin-bottom:20px}}
   html.st #bridge{height:auto!important}
 </style>
 </head>
@@ -284,6 +289,7 @@
 
 <!-- 05 to 07 three ideas -->
 <section class="slide" id="bridge">
+  <div class="bg"><img src="img/clouds.jpg?v=1" alt="" loading="lazy"></div>
   <div class="inner">
     <span class="rule r" aria-hidden="true"></span>
     <p class="quote r d1">Now I'd love to bring that same approach to Grindelwald, and show it in a way your audience hasn't seen before.</p>
@@ -424,11 +430,13 @@
         .fromTo('#hero .frame img',{scale:1.18},{scale:1.1,duration:1.4,ease:'power2.out'},0)
         .fromTo('#hero .tag',{opacity:0,y:18},{opacity:1,y:0,duration:.9},.9)
         .fromTo('#hero h1 .wd, #hero h1 .it',{y:40,opacity:0},{y:0,opacity:1,stagger:.12,duration:1,ease:'power3.out'},1);
+    /* scroll opens the outline to full frame; built from explicit values so it never overrides the opening */
     var reveal=gsap.timeline({paused:true});
-    reveal.to('#hero .frame',{clipPath:full,ease:'none',duration:1}).to('#hero .frame img',{scale:1.03,ease:'none',duration:1},0);
-    var revealST=ScrollTrigger.create({trigger:'#hero',start:'top top',end:'+=45%',scrub:.6,
-      onUpdate:function(st){if(open.isActive()&&st.progress>0)open.progress(1);reveal.progress(st.progress)}});
-    if(!phone)gsap.to('#hero .frame',{yPercent:8,opacity:.4,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
+    reveal.fromTo('#hero .frame',{clipPath:eiger},{clipPath:full,ease:'none',duration:1,immediateRender:false})
+          .fromTo('#hero .frame img',{scale:1.1},{scale:1.03,ease:'none',duration:1,immediateRender:false},0);
+    ScrollTrigger.create({trigger:'#hero',start:'top top',end:'+=22%',
+      onUpdate:function(st){if(st.progress>0){if(open.progress()<1)open.progress(1);reveal.progress(st.progress)}else if(open.progress()>=1){reveal.progress(0)}}});
+    if(!phone)gsap.to('#hero .frame img',{yPercent:6,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
 
     /* statement: settles word by word */
     gsap.fromTo('#say h2 .wd, #say h2 .it',{y:phone?-10:-24,opacity:0},{y:0,opacity:1,stagger:.08,ease:'power2.out',duration:.35,scrollTrigger:{trigger:'#say',start:'top 80%',end:'top 12%',scrub:.6}});
