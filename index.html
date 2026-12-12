@@ -84,7 +84,7 @@
   /* 01 hero: full screen, their line in the sky */
   #hero{padding:0;align-items:stretch;background:var(--ink)}
   #hero .frame{position:absolute;inset:0;height:auto}
-  #hero .frame img{object-position:50% 40%}
+  #hero .frame img{object-position:50% 18%}
   #hero .shade{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(0,53,61,.5) 0%,rgba(0,53,61,.18) 34%,rgba(0,53,61,0) 52%),linear-gradient(180deg,rgba(0,53,61,.42) 0%,rgba(0,53,61,0) 46%)}
   #hero .inner{display:flex;flex-direction:column;align-items:flex-start;padding:15vh 32px 0}
   /* she sits on the right of the picture, so the line keeps to the left edge at every width */
@@ -421,10 +421,10 @@
     var phone=matchMedia('(max-width: 900px)').matches;
 
     /* hero: the picture rises out of the Eiger's own outline (gentle west ridge, summit, the steep north face), then opens to full frame */
-    var flat='polygon(0% 100%, 0% 100%, 24% 100%, 40% 100%, 50% 100%, 57% 100%, 100% 100%, 100% 100%)';
-    var eiger=phone?'polygon(0% 100%, 0% 80%, 24% 66%, 40% 46%, 50% 26%, 57% 62%, 100% 74%, 100% 100%)':'polygon(0% 100%, 0% 82%, 24% 68%, 40% 46%, 50% 22%, 57% 64%, 100% 76%, 100% 100%)';
-    var full='polygon(0% 100%, 0% 0%, 24% 0%, 40% 0%, 50% 0%, 57% 0%, 100% 0%, 100% 100%)';
-    /* on load the picture rises into the Eiger's outline; then it opens to full frame only as she scrolls (no timer) */
+    var flat='polygon(0% 100%, 0% 100%, 20% 100%, 32% 100%, 40% 100%, 48% 100%, 62% 100%, 100% 100%, 100% 100%)';
+    /* the Eiger's west ridge, summit and north face on the left; the outline then climbs away to the right so her face is never covered */
+    var eiger=phone?'polygon(0% 100%, 0% 78%, 20% 62%, 32% 42%, 40% 22%, 48% 50%, 62% 8%, 100% 0%, 100% 100%)':'polygon(0% 100%, 0% 80%, 20% 64%, 32% 44%, 40% 22%, 48% 52%, 62% 6%, 100% 0%, 100% 100%)';
+    var full='polygon(0% 100%, 0% 0%, 20% 0%, 32% 0%, 40% 0%, 48% 0%, 62% 0%, 100% 0%, 100% 100%)';
     var open=gsap.timeline({delay:.15});
     open.fromTo('#hero .frame',{clipPath:flat},{clipPath:eiger,duration:1.1,ease:'power2.out'})
         .fromTo('#hero .frame img',{scale:1.18},{scale:1.1,duration:1.4,ease:'power2.out'},0)
