@@ -422,11 +422,14 @@
     var flat='polygon(0% 100%, 0% 100%, 24% 100%, 40% 100%, 50% 100%, 57% 100%, 100% 100%, 100% 100%)';
     var eiger=phone?'polygon(0% 100%, 0% 80%, 24% 66%, 40% 46%, 50% 26%, 57% 62%, 100% 74%, 100% 100%)':'polygon(0% 100%, 0% 82%, 24% 68%, 40% 46%, 50% 22%, 57% 64%, 100% 76%, 100% 100%)';
     var full='polygon(0% 100%, 0% 0%, 24% 0%, 40% 0%, 50% 0%, 57% 0%, 100% 0%, 100% 100%)';
-    var open=gsap.timeline({delay:.15});
-    open.fromTo('#hero .frame',{clipPath:flat},{keyframes:[{clipPath:eiger,duration:1,ease:'power2.out'},{clipPath:full,duration:1,ease:'power3.inOut',delay:.15}]})
-        .fromTo('#hero .frame img',{scale:1.18},{scale:1.03,duration:2.4,ease:'power2.out'},0)
-        .fromTo('#hero .tag',{opacity:0,y:18},{opacity:1,y:0,duration:.9},1.1)
-        .fromTo('#hero h1 .wd, #hero h1 .it',{y:40,opacity:0},{y:0,opacity:1,stagger:.12,duration:1,ease:'power3.out'},1.2);
+    var open=gsap.timeline({delay:.1});
+    open.fromTo('#hero .frame',{clipPath:flat},{keyframes:[{clipPath:eiger,duration:.6,ease:'power2.out'},{clipPath:full,duration:.6,ease:'power3.inOut',delay:.05}]})
+        .fromTo('#hero .frame img',{scale:1.12},{scale:1.03,duration:1.5,ease:'power2.out'},0)
+        .fromTo('#hero .tag',{opacity:0,y:18},{opacity:1,y:0,duration:.7},.7)
+        .fromTo('#hero h1 .wd, #hero h1 .it',{y:40,opacity:0},{y:0,opacity:1,stagger:.1,duration:.8,ease:'power3.out'},.8);
+    /* the moment she scrolls, finish the opening so the picture is never left covered */
+    var finishOpen=function(){if(open.progress()<1)open.progress(1);['wheel','touchstart','keydown','scroll'].forEach(function(e){removeEventListener(e,finishOpen)})};
+    ['wheel','touchstart','keydown','scroll'].forEach(function(e){addEventListener(e,finishOpen,{passive:true})});
     if(!phone)gsap.to('#hero .frame',{yPercent:8,opacity:.4,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
 
     /* statement: settles word by word */
