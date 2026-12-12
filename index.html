@@ -225,6 +225,8 @@
   /* full pictures at every width: frame follows the 3:2 render, never crops it (Callie, 11 Dec) */
   .shot .frame{height:min(66.667vw,88vh)!important;height:min(66.667vw,88svh)!important}
   html.st .shot .frame{height:min(66.667vw,88svh)!important}
+  /* tighter rhythm between the statement, intro and team sections (no screen-tall empty gaps) */
+  @media (min-width:901px){#say{min-height:70vh;min-height:70svh;padding:110px 32px 40px}#who{min-height:0;padding:60px 32px 100px}#film{min-height:0;padding:100px 32px}}
 </style>
 </head>
 <body>
