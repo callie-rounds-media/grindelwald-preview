@@ -220,14 +220,13 @@
   /* full pictures at every width: frame follows the 3:2 render, never crops it (Callie, 11 Dec) */
   .shot .frame{height:min(66.667vw,88vh)!important;height:min(66.667vw,88svh)!important}
   html.st .shot .frame{height:min(66.667vw,88svh)!important}
-  #bridge{min-height:100vh;min-height:100svh;padding:0 32px;align-items:flex-start;color:#fff}
-  #bridge .bg{position:absolute;inset:0;z-index:0}
-  #bridge .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 70%}
-  #bridge .bg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,30,40,.55) 0%,rgba(10,30,40,.15) 45%,rgba(10,30,40,0) 60%,rgba(10,30,40,.35) 100%)}
-  #bridge .inner{padding-top:18vh}
-  #bridge .line{color:rgba(255,255,255,.92);max-width:520px}
-  @media (max-width:600px){#bridge{padding:0 16px;min-height:88svh}#bridge .inner{padding-top:14vh}#bridge .bg img{object-position:58% 75%}}
-  html.st #bridge{height:900px!important}
+  #bridge{min-height:0;height:auto;padding:0;background:#fff;color:var(--ink);justify-content:center;text-align:center}
+  #bridge .inner{padding:9vh 32px;max-width:760px}
+  #bridge .eyebrow{color:var(--ink);opacity:.6;justify-content:center}
+  #bridge h2{font-size:clamp(30px,3.4vw,46px);line-height:1.1;margin:14px 0 16px}
+  #bridge .line{color:var(--ink);opacity:.8;margin:0 auto;max-width:560px}
+  @media (max-width:600px){#bridge .inner{padding:56px 20px}}
+  html.st #bridge{height:auto!important}
 </style>
 </head>
 <body>
@@ -286,7 +285,6 @@
 
 <!-- 05 to 07 three ideas -->
 <section class="slide" id="bridge">
-  <div class="bg"><img src="img/bridge.jpg?v=1" alt="The north face of the Eiger above Grindelwald, with a paraglider in a deep blue sky" loading="lazy"></div>
   <div class="inner">
     <div class="eyebrow r">The ideas</div>
     <h2 class="r d1">Now, <span class="it">Grindelwald.</span></h2>
