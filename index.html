@@ -85,6 +85,11 @@
   #hero{padding:0;align-items:stretch;background:var(--ink)}
   #hero .frame{position:absolute;inset:0;height:auto}
   #hero .frame img{object-position:50% 18%}
+  /* opening: the Eiger is famous for wearing cloud; two banks of cloud drift apart over the picture */
+  #hero .mist{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+  #hero .mist i{position:absolute;top:-10%;bottom:-10%;width:62%;background:url(img/clouds.jpg?v=1) center/cover;opacity:0;filter:brightness(1.08) saturate(.8);-webkit-mask-image:linear-gradient(90deg,#000 55%,transparent);mask-image:linear-gradient(90deg,#000 55%,transparent)}
+  #hero .mist i:first-child{left:-5%}
+  html.st #hero .mist{display:none}
   #hero .shade{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(0,53,61,.5) 0%,rgba(0,53,61,.18) 34%,rgba(0,53,61,0) 52%),linear-gradient(180deg,rgba(0,53,61,.42) 0%,rgba(0,53,61,0) 46%)}
   #hero .inner{display:flex;flex-direction:column;align-items:flex-start;padding:15vh 32px 0}
   /* she sits on the right of the picture, so the line keeps to the left edge at every width */
@@ -220,17 +225,6 @@
   /* full pictures at every width: frame follows the 3:2 render, never crops it (Callie, 11 Dec) */
   .shot .frame{height:min(66.667vw,88vh)!important;height:min(66.667vw,88svh)!important}
   html.st .shot .frame{height:min(66.667vw,88svh)!important}
-  /* lead-in: a soft band of cloud that melts out of the film section's teal and into the ideas' deeper teal */
-  #bridge{min-height:0;height:auto;padding:0;background:var(--ink);color:#fff;justify-content:center;text-align:center;overflow:hidden}
-  #bridge .bg{position:absolute;inset:0;z-index:0}
-  #bridge .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;opacity:.9}
-  #bridge .bg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#014c5a 0%,rgba(1,76,90,.55) 22%,rgba(0,53,61,.28) 50%,rgba(0,53,61,.6) 78%,#00353d 100%)}
-  #bridge .inner{padding:15vh 32px;max-width:860px;position:relative;z-index:2}
-  #bridge .rule{display:block;width:1px;height:44px;background:#fff;opacity:.55;margin:0 auto 26px}
-  #bridge .quote{font-family:"Instrument Serif",Georgia,serif;font-style:normal;font-weight:400;font-size:clamp(24px,2.5vw,34px);line-height:1.3;letter-spacing:-.01em;margin:0 auto;max-width:720px;color:#fff;text-shadow:0 1px 18px rgba(0,40,48,.45)}
-  #film{padding-bottom:40px}
-  @media (max-width:600px){#bridge .inner{padding:90px 22px}#bridge .rule{height:32px;margin-bottom:20px}}
-  html.st #bridge{height:auto!important}
 </style>
 </head>
 <body>
@@ -238,7 +232,7 @@
 
 <!-- 01 hero -->
 <section class="slide" id="hero">
-  <div class="frame"><img src="img/hero.jpg?v=5" alt="Concept image: Callie on the skid of a helicopter high above Grindelwald, with the north face of the Eiger behind" fetchpriority="high"><div class="shade"></div></div>
+  <div class="frame"><img src="img/hero.jpg?v=5" alt="Concept image: Callie on the skid of a helicopter high above Grindelwald, with the north face of the Eiger behind" fetchpriority="high"><div class="mist" aria-hidden="true"><i></i></div><div class="shade"></div></div>
   <div class="inner">
     <div class="tag fx"><i></i>A collaboration proposal for Grindelwald Tourism</div>
     <h1><span class="splitw">The Eiger</span><br><span class="it">village.</span></h1>
@@ -278,7 +272,7 @@
     <div>
       <div class="eyebrow r">How we work</div>
       <h2 class="r d1">We come <span class="it">with a team.</span></h2>
-      <p class="line r d2">I work with a team of filmmakers and aerial camera flyers, and a network of athletes and creators, so you get a produced film of your village as well as my audience.</p>
+      <p class="line r d2">I work with a team of filmmakers and aerial camera flyers, and a network of athletes and creators, so you get a produced film of your village as well as my audience. I'd love to bring the same approach to Grindelwald.</p>
     </div>
     <div class="r d2">
       <div class="video"><video src="video/jordan.mp4" poster="video/jordan-poster.jpg" controls playsinline preload="metadata" controlslist="nodownload" title="Past work for the Tourism Board of Jordan"></video></div>
@@ -288,13 +282,6 @@
 </section>
 
 <!-- 05 to 07 three ideas -->
-<section class="slide" id="bridge">
-  <div class="bg"><img src="img/clouds.jpg?v=1" alt="" loading="lazy"></div>
-  <div class="inner">
-    <span class="rule r" aria-hidden="true"></span>
-    <p class="quote r d1">Now I'd love to bring that same approach to Grindelwald, and show it in a way your audience hasn't seen before.</p>
-  </div>
-</section>
 
 <section class="slide shot" id="c1">
   <div class="words">
@@ -421,21 +408,19 @@
     var phone=matchMedia('(max-width: 900px)').matches;
 
     /* hero: the picture rises out of the Eiger's own outline (gentle west ridge, summit, the steep north face), then opens to full frame */
-    var flat='polygon(0% 100%, 0% 100%, 20% 100%, 32% 100%, 40% 100%, 48% 100%, 62% 100%, 100% 100%, 100% 100%)';
-    /* the Eiger's west ridge, summit and north face on the left; the outline then climbs away to the right so her face is never covered */
-    var eiger=phone?'polygon(0% 100%, 0% 78%, 20% 62%, 32% 42%, 40% 22%, 48% 50%, 62% 8%, 100% 0%, 100% 100%)':'polygon(0% 100%, 0% 80%, 20% 64%, 32% 44%, 40% 22%, 48% 52%, 62% 6%, 100% 0%, 100% 100%)';
-    var full='polygon(0% 100%, 0% 0%, 20% 0%, 32% 0%, 40% 0%, 48% 0%, 62% 0%, 100% 0%, 100% 100%)';
-    var open=gsap.timeline({delay:.15});
-    open.fromTo('#hero .frame',{clipPath:flat},{clipPath:eiger,duration:1.1,ease:'power2.out'})
-        .fromTo('#hero .frame img',{scale:1.18},{scale:1.1,duration:1.4,ease:'power2.out'},0)
-        .fromTo('#hero .tag',{opacity:0,y:18},{opacity:1,y:0,duration:.9},.9)
-        .fromTo('#hero h1 .wd, #hero h1 .it',{y:40,opacity:0},{y:0,opacity:1,stagger:.12,duration:1,ease:'power3.out'},1);
-    /* scroll opens the outline to full frame; built from explicit values so it never overrides the opening */
-    var reveal=gsap.timeline({paused:true});
-    reveal.fromTo('#hero .frame',{clipPath:eiger},{clipPath:full,ease:'none',duration:1,immediateRender:false})
-          .fromTo('#hero .frame img',{scale:1.1},{scale:1.03,ease:'none',duration:1,immediateRender:false},0);
-    ScrollTrigger.create({trigger:'#hero',start:'top top',end:'+=22%',
-      onUpdate:function(st){if(st.progress>0){if(open.progress()<1)open.progress(1);reveal.progress(st.progress)}else if(open.progress()>=1){reveal.progress(0)}}});
+    /* on load the picture appears behind cloud that thins straight away (her face is clear in about a second); scrolling clears the rest */
+    var open=gsap.timeline({delay:.1});
+    open.fromTo('#hero .frame',{opacity:0},{opacity:1,duration:.8,ease:'power1.out'})
+        .fromTo('#hero .mist i',{opacity:.95,xPercent:0},{opacity:.45,duration:1.4,ease:'power2.out'},0)
+        .fromTo('#hero .mist i:first-child',{xPercent:0},{xPercent:-22,duration:1.4,ease:'power2.out'},0)
+        .fromTo('#hero .frame img',{scale:1.1},{scale:1.04,duration:1.8,ease:'power2.out'},0)
+        .fromTo('#hero .tag',{opacity:0,y:18},{opacity:1,y:0,duration:.9},.7)
+        .fromTo('#hero h1 .wd, #hero h1 .it',{y:40,opacity:0},{y:0,opacity:1,stagger:.12,duration:1,ease:'power3.out'},.8);
+    var part=gsap.timeline({paused:true});
+    part.fromTo('#hero .mist i',{opacity:.45},{opacity:0,ease:'none',duration:1,immediateRender:false})
+        .fromTo('#hero .mist i:first-child',{xPercent:-22},{xPercent:-70,ease:'none',duration:1,immediateRender:false},0)
+    ScrollTrigger.create({trigger:'#hero',start:'top top',end:'+=30%',
+      onUpdate:function(st){if(st.progress>0){if(open.progress()<1)open.progress(1);part.progress(st.progress)}else if(open.progress()>=1){part.progress(0)}}});
     if(!phone)gsap.to('#hero .frame img',{yPercent:6,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
 
     /* statement: settles word by word */
